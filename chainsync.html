@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ChainSync Solution</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    /* Reset */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #e0e6f1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-attachment: fixed;
+    }
+
+    /* Glassmorphism Wrapper */
+    .glass {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    header {
+      padding: 40px 20px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00ffe7, #00b3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 8px rgba(0, 255, 204, 0.5);
+    }
+
+    header p {
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #a0c4ffcc;
+      letter-spacing: 1px;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.4);
+    }
+
+    main {
+      flex-grow: 1;
+      width: 90%;
+      max-width: 1200px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      z-index: 5;
+      position: relative;
+    }
+
+    section {
+      padding: 30px 40px;
+      color: #d9e3f0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    section.glass:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 255, 204, 0.5);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 6px;
+      color: #00e5ff;
+    }
+
+    h2::after {
+      content: '';
+      position: absolute;
+      width: 50%;
+      height: 3px;
+      background: #00e5ff;
+      bottom: 0;
+      left: 0;
+      border-radius: 3px;
+      opacity: 0.7;
+      box-shadow: 0 0 8px #00e5ff;
+    }
+
+    p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #cfd8dccc;
+    }
+
+    /* Crypto cards grid */
+    .crypto-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 25px 30px;
+      box-shadow: 0 0 15px #00e5ff33;
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+      cursor: default;
+      color: #cce7ff;
+      border: 1px solid rgba(0, 255, 255, 0.2);
+    }
+
+    .card:hover {
+      box-shadow: 0 0 25px #00ffffcc, 0 8px 25px rgba(0, 255, 255, 0.3);
+      transform: translateY(-8px);
+      color: #00ffff;
+      border-color: #00ffff;
+    }
+
+    .card h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #00fff7;
+      text-shadow: 0 0 8px #00fff7bb;
+    }
+
+    .card p {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      color: #b9f5ffcc;
+      font-weight: 500;
+    }
+
+    /* Team section */
+    .team {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+    }
+
+    .team img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #00fff7;
+      box-shadow: 0 0 20px #00fff7aa;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .team img:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 35px #00fff7ff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 20px;
+      font-size: 0.95rem;
+      color: #80caffaa;
+      letter-spacing: 1px;
+      background: linear-gradient(90deg, #0f2027, #203a43, #2c5364);
+      border-top: 1px solid #00e5ff33;
+      user-select: none;
+    }
+
+    .marquee-wrapper {
+  width: 100%;
+  padding: 20px 0;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(6px);
+}
+
+.marquee-wrapper img {
+  width: 180px;
+  height: auto;
+  border-radius: 10px;
+  margin: 0 20px;
+  box-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.marquee-wrapper img:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px #00fff7;
+}
+
+
+    /* Responsive tweaks */
+    @media (max-width: 600px) {}
+      header h1 {
+        font-size: 2.4rem;
+      }
+      main {
+        margin: 20px auto;
+      }
+      section {
+        padding: 25px 20px;
+      }
+      .team img {
+        width: 120px;
+        height: 120px;
+      }    
+ 
+
+  </style>
+</head>
+<body>
+
+  <header class="glass">
+    <h1>ChainSync Solution</h1>
+    <p>Your trusted gateway to secure crypto trading</p>
+  </header>
+
+  <main>
+    <section class="glass">
+      <h2>🔐 Why Trade with Us?</h2>
+      <p>
+        At ChainSync Solution, we prioritize security, transparency, and user trust. Our platform uses advanced encryption and real-time monitoring to ensure your assets are protected. Whether you're a beginner or a seasoned trader, our intuitive interface and reliable data help you make informed decisions.
+      </p>
+    </section>
+    <div class="image-grid">
+      <header class="glass">
+    <h1>ChainSync Solution</h1>
+    <p>Your trusted gateway to secure crypto trading</p>
+  </header>
+
+  <!-- Scrolling Image Banner -->
+  <div class="marquee-wrapper glass">
+    <marquee behavior="scroll" direction="left" scrollamount="8">
+      <img src="tap1.png" alt="cryptocurrency">
+      <img src="tap2.png" alt="cryptocurrency">
+      <img src="tap3.png" alt="blockchain">
+      <img src="tap4.png" alt="cryptocurrency">
+      <img src="tap5.png" alt="cryptocurrency">
+      <img src="tap6.png" alt="cryptocurrency">
+    </marquee>
+  </div>
+
+    </div>
+      <!-- About Section -->
+  <section class="glass">
+    <h2>💡 About ChainSync Solution</h2>
+    <p>
+      ChainSync Solution is a forward-thinking crypto trading platform built to bridge the gap between technology and trust. 
+      Our mission is to make cryptocurrency accessible, transparent, and secure for everyone — from first-time investors to seasoned traders.
+    </p>
+    <p>
+      With cutting-edge blockchain integration, real-time analytics, and a user-first design, we empower you to trade confidently 
+      in the ever-evolving digital economy. At ChainSync Solution, innovation and reliability move hand in hand.
+    </p>
+  </section>
+
+    <section class="glass">
+      <h2>📈 Live Crypto Prices</h2>
+      <div class="crypto-container" id="cryptoContainer"></div>
+    </section>
+   
+    <section class="glass">
+      <h2>👥 Meet Our Team</h2>
+      <div class="team">
+       <div class="member">
+        <img src="chyna.webp" alt="Christina Adriana" title="CEO">
+        <p class="name">Christina - CEO</p>
+       </div>
+       <div class="member">
+        <img src="jeff.webp" alt="Jeff" title="manager">
+        <p class="name" >Jeff - Manager</p>
+        </div>
+      <div class="member">
+        <img src="emily.webp" alt="Jane" title="Staff ">
+        <p>Jane - Developer</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>contact us </p>
+    <p>Address</p>
+    <Address>1099 fillmore St #4R <br> San Francisco, CA 94115</Address>
+    <p>Email : <a href="mailto:Chainsyncsolutions@gmail.com">Chainsyncsolutions@gmail.com</a></p>
+    <br>
+    &copy; 2025 ChainSync Solution. All rights reserved.
+  </footer>
+
+  <script>
+    async function fetchCryptoData() {
+      const url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=6&page=1&sparkline=false';
+      try {
+        const response = await fetch(url);
+        const data = await response.json();
+        const container = document.getElementById('cryptoContainer');
+        container.innerHTML = ''; // clear before adding
+
+        data.forEach(coin => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h3>${coin.name} (${coin.symbol.toUpperCase()})</h3>
+            <p>💰 Price: $${coin.current_price.toLocaleString()}</p>
+            <p>📉 24h Change: <span style="color: ${coin.price_change_percentage_24h >= 0 ? '#4ade80' : '#f87171'}">${coin.price_change_percentage_24h.toFixed(2)}%</span></p>
+            <p>🏦 Market Cap: $${coin.market_cap.toLocaleString()}</p>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        console.error('Failed to fetch crypto data', err);
+      }
+    }
+
+    fetchCryptoData();
+  </script>
+
+</body>
+</html>
